@@ -2,7 +2,7 @@
 
 # Run any VM anywhere
 
-**One Python file boots 27 guest operating systems across 7 CPU architectures -- on Linux, macOS and Windows.**
+**One Python file boots 28 guest operating systems across 7 CPU architectures -- on Linux, macOS and Windows.**
 
 [![PyPI](https://img.shields.io/pypi/v/anyvm.py)](https://pypi.org/project/anyvm.py/)
 [![Python](https://img.shields.io/pypi/pyversions/anyvm.py)](https://pypi.org/project/anyvm.py/)
@@ -103,6 +103,7 @@ anyvm --os openbsd --release 7.9-xfce
 | GNU Hurd (Debian)<br>[![Test Hurd](https://github.com/anyvm-org/anyvm/actions/workflows/hurd.yml/badge.svg)](https://github.com/anyvm-org/anyvm/actions/workflows/hurd.yml) | ✅ (also i386) | — | — | — | — | — | — | [![Build Hurd](https://github.com/anyvm-org/hurd-builder/actions/workflows/build.yml/badge.svg)](https://github.com/anyvm-org/hurd-builder) |
 | Plan 9 (9front)<br>[![Test Plan 9](https://github.com/anyvm-org/anyvm/actions/workflows/plan9.yml/badge.svg)](https://github.com/anyvm-org/anyvm/actions/workflows/plan9.yml) | ✅ | — | — | — | — | — | — | [![Build Plan 9](https://github.com/anyvm-org/plan9-builder/actions/workflows/build.yml/badge.svg)](https://github.com/anyvm-org/plan9-builder) |
 | ReactOS<br>[![Test ReactOS](https://github.com/anyvm-org/anyvm/actions/workflows/reactos.yml/badge.svg)](https://github.com/anyvm-org/anyvm/actions/workflows/reactos.yml) | ✅ (i386 only) | — | — | — | — | — | — | [![Build ReactOS](https://github.com/anyvm-org/reactos-builder/actions/workflows/build.yml/badge.svg)](https://github.com/anyvm-org/reactos-builder) |
+| LiberNT<br>[![Test LiberNT](https://github.com/anyvm-org/anyvm/actions/workflows/libernt.yml/badge.svg)](https://github.com/anyvm-org/anyvm/actions/workflows/libernt.yml) | ✅ | ✅ | — | — | — | — | — | [![Build LiberNT](https://github.com/anyvm-org/libernt-builder/actions/workflows/build.yml/badge.svg)](https://github.com/anyvm-org/libernt-builder) |
 | RISC OS<br>[![Test RISC OS](https://github.com/anyvm-org/anyvm/actions/workflows/riscos.yml/badge.svg)](https://github.com/anyvm-org/anyvm/actions/workflows/riscos.yml) | — | ✅ (armv7 only) | — | — | — | — | — | [![Build RISC OS](https://github.com/anyvm-org/riscos-builder/actions/workflows/build.yml/badge.svg)](https://github.com/anyvm-org/riscos-builder) |
 | Redox OS<br>[![Test Redox](https://github.com/anyvm-org/anyvm/actions/workflows/redox.yml/badge.svg)](https://github.com/anyvm-org/anyvm/actions/workflows/redox.yml) | ✅ | — | — | — | — | — | — | [![Build Redox](https://github.com/anyvm-org/redox-builder/actions/workflows/build.yml/badge.svg)](https://github.com/anyvm-org/redox-builder) |
 
@@ -157,6 +158,7 @@ builder repository, which builds, boots and publishes that guest's images:
 [hardenedbsd](https://github.com/anyvm-org/hardenedbsd-builder) &middot;
 [hurd](https://github.com/anyvm-org/hurd-builder) &middot;
 [hyprbsd](https://github.com/anyvm-org/hyprbsd-builder) &middot;
+[libernt](https://github.com/anyvm-org/libernt-builder) &middot;
 [midnightbsd](https://github.com/anyvm-org/midnightbsd-builder) &middot;
 [netbsd](https://github.com/anyvm-org/netbsd-builder) &middot;
 [nextbsd](https://github.com/anyvm-org/nextbsd-builder) &middot;
