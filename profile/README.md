@@ -46,6 +46,7 @@ A few more things it does out of the box:
 ```bash
 # Pick a release and a CPU architecture
 anyvm --os netbsd --release 11.0 --arch sparc64
+anyvm --os netbsd --release 11.1 --arch i386
 
 # Share a host folder with the guest
 anyvm --os freebsd -v "$PWD:/data"
@@ -89,7 +90,7 @@ anyvm --os openbsd --release 7.9-xfce
 | HyprBSD<br>[![Test HyprBSD](https://github.com/anyvm-org/anyvm/actions/workflows/hyprbsd.yml/badge.svg)](https://github.com/anyvm-org/anyvm/actions/workflows/hyprbsd.yml) | ✅ | — | — | — | — | — | — | [![Build HyprBSD](https://github.com/anyvm-org/hyprbsd-builder/actions/workflows/build.yml/badge.svg)](https://github.com/anyvm-org/hyprbsd-builder) |
 | OPNsense<br>[![Test OPNsense](https://github.com/anyvm-org/anyvm/actions/workflows/opnsense.yml/badge.svg)](https://github.com/anyvm-org/anyvm/actions/workflows/opnsense.yml) | ✅ | — | — | — | — | — | — | [![Build OPNsense](https://github.com/anyvm-org/opnsense-builder/actions/workflows/build.yml/badge.svg)](https://github.com/anyvm-org/opnsense-builder) |
 | OpenBSD<br>[![Test OpenBSD](https://github.com/anyvm-org/anyvm/actions/workflows/openbsd.yml/badge.svg)](https://github.com/anyvm-org/anyvm/actions/workflows/openbsd.yml) | ✅ | ✅ | ✅ | — | ✅ | — | — | [![Build OpenBSD](https://github.com/anyvm-org/openbsd-builder/actions/workflows/build.yml/badge.svg)](https://github.com/anyvm-org/openbsd-builder) |
-| NetBSD<br>[![Test NetBSD](https://github.com/anyvm-org/anyvm/actions/workflows/netbsd.yml/badge.svg)](https://github.com/anyvm-org/anyvm/actions/workflows/netbsd.yml) | ✅ | ✅ | ✅ | ✅ (powerpc, 11.1 only) | ✅ | — | — | [![Build NetBSD](https://github.com/anyvm-org/netbsd-builder/actions/workflows/build.yml/badge.svg)](https://github.com/anyvm-org/netbsd-builder) |
+| NetBSD<br>[![Test NetBSD](https://github.com/anyvm-org/anyvm/actions/workflows/netbsd.yml/badge.svg)](https://github.com/anyvm-org/anyvm/actions/workflows/netbsd.yml) | ✅ (also i386) | ✅ | ✅ | ✅ (powerpc, 11.0 and 11.1) | ✅ | — | — | [![Build NetBSD](https://github.com/anyvm-org/netbsd-builder/actions/workflows/build.yml/badge.svg)](https://github.com/anyvm-org/netbsd-builder) |
 | DragonFlyBSD<br>[![Test DragonflyBSD](https://github.com/anyvm-org/anyvm/actions/workflows/dragonflybsd.yml/badge.svg)](https://github.com/anyvm-org/anyvm/actions/workflows/dragonflybsd.yml) | ✅ | — | — | — | — | — | — | [![Build DragonflyBSD](https://github.com/anyvm-org/dragonflybsd-builder/actions/workflows/build.yml/badge.svg)](https://github.com/anyvm-org/dragonflybsd-builder) |
 | MidnightBSD<br>[![Test MidnightBSD](https://github.com/anyvm-org/anyvm/actions/workflows/midnightbsd.yml/badge.svg)](https://github.com/anyvm-org/anyvm/actions/workflows/midnightbsd.yml) | ✅ | — | — | — | — | — | — | [![Build MidnightBSD](https://github.com/anyvm-org/midnightbsd-builder/actions/workflows/build.yml/badge.svg)](https://github.com/anyvm-org/midnightbsd-builder) |
 | GhostBSD<br>[![Test GhostBSD](https://github.com/anyvm-org/anyvm/actions/workflows/ghostbsd.yml/badge.svg)](https://github.com/anyvm-org/anyvm/actions/workflows/ghostbsd.yml) | ✅ | — | — | — | — | — | — | [![Build GhostBSD](https://github.com/anyvm-org/ghostbsd-builder/actions/workflows/build.yml/badge.svg)](https://github.com/anyvm-org/ghostbsd-builder) |
@@ -109,9 +110,11 @@ anyvm --os openbsd --release 7.9-xfce
 
 Each column also covers the 32-bit member of its own family rather than earning
 the table an extra axis: `x86_64` covers `i386` (ReactOS has only that one;
-Hurd ships both), and `aarch64` covers 32-bit `armv7`, which today means RISC
-OS and only RISC OS. Both resolve their own architecture -- `--os reactos` and
-`--os riscos` need no `--arch`.
+Hurd and NetBSD ship both), and `aarch64` covers 32-bit `armv7`, which today
+means RISC OS and only RISC OS. `--os reactos` and `--os riscos` resolve their
+own architectures and need no `--arch`. Hurd and NetBSD need `--arch i386`
+to select their 32-bit x86 images. NetBSD offers i386 images for 10.2, 11.0
+and 11.1.
 
 `powerpc64` likewise covers 32-bit `powerpc`, which is NetBSD/macppc (11.0
 and 11.1). NetBSD 11.1 also runs on `alpha` (`--arch alpha`), the one
